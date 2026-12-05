@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Методичка · Отчёты и WMS</title>
+<style>
+:root{--bg:#070914;--bg2:#0d1124;--card:rgba(20,26,50,.62);--tx:#e8ecff;--mut:#8d97c4;--a:#22d3ee;--b:#8b5cf6;--bd:rgba(130,150,255,.16);--glow:0 0 24px rgba(34,211,238,.18);--warn:rgba(251,191,36,.1);--warnb:#fbbf24;--hd:rgba(9,12,28,.78)}
+:root[data-t=light]{--bg:#eef1fb;--bg2:#fff;--card:rgba(255,255,255,.82);--tx:#15183a;--mut:#5a6290;--a:#0891b2;--b:#6d28d9;--bd:rgba(80,90,180,.16);--glow:0 6px 24px rgba(80,90,180,.12);--warn:#fff6d8;--warnb:#d19a00;--hd:rgba(255,255,255,.8)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(700px 500px at -5% 20%,rgba(34,211,238,.18),transparent 60%),linear-gradient(var(--bg),var(--bg2))}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 70%)}
+header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px 18px;background:var(--hd);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+#pg{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 10px var(--a)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--glow)}
+.sr{flex:1;max-width:520px;margin:0 auto;position:relative}
+#q{width:100%;padding:9px 56px 9px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(120,130,200,.1);color:var(--tx);font:inherit;outline:none}
+#q:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:12px monospace;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:1px 6px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:rgba(120,130,200,.1);color:var(--tx);border-radius:11px;padding:8px 12px;transition:.2s}
+button:hover{border-color:var(--a);box-shadow:var(--glow)}#mb{display:none}
+.wrap{display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;max-width:1360px;margin:0 auto;padding:22px 18px 80px}
+#nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--glow);scrollbar-width:thin}
+#nav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font-weight:600;font-size:14px}
+#nav summary::-webkit-details-marker{display:none}
+#nav summary:hover{background:rgba(120,130,200,.12)}
+#nav summary:after{content:"›";margin-left:auto;transition:.2s;color:var(--mut)}
+#nav details[open]>summary:after{transform:rotate(90deg)}
+#nav details.cur>summary{color:var(--a)}
+.ni{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(120,130,200,.14);font-size:15px}
+.sb{margin:8px 10px 2px 22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#nav a{display:block;margin:2px 0 2px 22px;padding:7px 12px;border-left:2px solid var(--bd);border-radius:0 10px 10px 0;color:var(--mut);text-decoration:none;font-size:14px;line-height:1.35;transition:.15s}
+#nav a:hover{color:var(--tx);background:rgba(120,130,200,.1)}
+#nav a.on{color:var(--tx);border-left-color:var(--a);background:linear-gradient(90deg,rgba(34,211,238,.16),transparent)}
+.hero{padding:30px 28px;border-radius:22px;border:1px solid var(--bd);background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(139,92,246,.16)),var(--card);box-shadow:var(--glow);margin-bottom:8px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.15;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mut)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--bd);background:rgba(120,130,200,.1)}
+section.g>h2{display:flex;align-items:center;gap:12px;font-size:24px;margin:38px 0 14px}
+.num{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--glow)}
+h3.sub{margin:22px 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+article{position:relative;padding:22px;margin-bottom:18px;border-radius:18px;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(10px);transition:.25s}
+article:hover{border-color:rgba(34,211,238,.4);box-shadow:var(--glow)}
+article h3{margin:0 0 6px;font-size:20px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 11px;margin-bottom:8px;border-radius:99px;color:var(--a);border:1px solid var(--a);background:rgba(34,211,238,.08)}
+article p{margin:8px 0}
+.note{margin:12px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--warnb);background:var(--warn)}
+.lnk{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:12px;color:#fff;font-weight:600;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--glow);transition:.2s}
+.lnk:hover{transform:translateY(-2px);filter:brightness(1.1)}
+figure{margin:14px 0 0}figure img,figure video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--bd);background:#000}
+figure img{cursor:zoom-in}figure.s img{max-width:540px}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.steps{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;margin:0;padding:0 0 18px 46px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--glow)}
+.steps li:after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:linear-gradient(var(--a),transparent);opacity:.4}
+.steps li:last-child:after{display:none}
+.hide{display:none!important}#empty{text-align:center;color:var(--mut);padding:40px}
+#lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:12px;background:rgba(3,5,15,.88);backdrop-filter:blur(6px);cursor:zoom-out}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:100%;border-radius:12px}
+#top{position:fixed;right:18px;bottom:18px;z-index:15;opacity:0;pointer-events:none;border-radius:50%;width:44px;height:44px;padding:0}
+#top.on{opacity:1;pointer-events:auto}#ov{display:none}
+@media(max-width:900px){
+.wrap{grid-template-columns:1fr}#mb{display:block}.logo span{display:none}
+#nav{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(86vw,330px);max-height:none;border-radius:0 18px 18px 0;transform:translateX(-105%);transition:.28s;background:var(--bg2);padding-top:18px}
+body.open #nav{transform:none}body.open #ov{display:block;position:fixed;inset:0;z-index:30;background:rgba(3,5,15,.6)}
+kbd{display:none}#q{padding-right:14px}.hero{padding:22px 18px}article{padding:16px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header><button id="mb" aria-label="Меню">☰</button><div class="logo"><i>⚡</i><span>Методичка</span></div>
+<div class="sr"><input id="q" type="search" placeholder="Поиск по разделам…" autocomplete="off"><kbd>/</kbd></div>
+<button id="th" title="Тема">🌓</button><div id="pg"></div></header>
+<div id="ov"></div>
+<div class="wrap"><nav id="nav"></nav>
+<main><div class="hero"><h1>Методичка</h1><p>Отчёты, Reports-Express и WMS — всё в одном месте.</p><div class="chips" id="chips"></div></div><div id="app"></div></main></div>
+<button id="top" aria-label="Наверх">↑</button>
+<div id="lb"><img alt=""></div>
+<script>
+const D=[
+{g:"1. Отчёты (классический Reports)",items:[
+{t:"1.1 Скорость подготовки коробок к отгрузке",tag:"Контур ИП",
+p:["Отчёт показывает по блокам среднее время в минутах от закрытия коробок до постановки их на буфер ворот.","Данные обновляются каждые сутки в 01:00."],
+n:"Среднее время не должно превышать 3 часов. Чем меньше значение — тем лучше.",
+l:"https://reports.wbwh.tech/shipment/last-mile-shipment-prepare-speed-kontur",
+im:[["s3_1","Пример отчёта: значение среднего времени"],["s4_1","Если в какой-то день значение выше нормы — кликните по значению, чтобы увидеть, какой товар тянул время"]]},
+{t:"1.2 Табло КБТ",tag:"Контур ИП",
+p:["Удобна графа «Тары в буфере ожидания» — это тары СГТ, ожидающие актуальной даты доставки во временном буфере (статус тары HLS).","По ней видно, сколько сборки для отгрузки курьеров будет в конкретный день."],
+l:"https://reports.wbwh.tech/reports/board-kbt",
+im:[["s6_1","Пример: сколько товаров 71м на буфере ожидания с датой доставки 02.12.2026. Не забывайте учитывать и предыдущие даты доставки"]]},
+{t:"1.3 Недоставленные товары СГТ",tag:"Контур ИП",
+p:["После отгрузки СГТ на ПМ (последнюю милю — до адреса клиента) товар иногда теряется. Отчёт показывает отгруженные на ПМ, но недоставленные товары СГТ.","Обновляется каждый час в 37 минут."],
+l:"https://reports.wbwh.tech/reports/undelivered-sgt-goods",im:[["s8_1",""]]},
+{t:"1.4 Подготовлено к отгрузке КБТ V2",tag:"Контур ИП",
+p:["Позволяет мониторить остатки товара на складах КБТ."],
+l:"https://reports.wbwh.tech/reports/ready-for-shipment-kbt-contour-v2",im:[["s10_1",""]]},
+{t:"1.5 Скорость разгрузки ТС",tag:"Контур ИП",
+p:["Информация о скорости и очереди разгрузки машин на магистрали, а также о количестве машин в пути."],
+l:"https://reports.wbwh.tech/reports/unloading-speed-contour",im:[["s12_1",""],["s13_1",""]]}]},
+{g:"2. Отчёты в Reports-Express",items:[
+{t:"2.1 Подготовлено к отгрузке СГТ",tag:"Контур ИП",
+p:["То же, что «Подготовлено к отгрузке КБТ V2» в классическом Reports, но удобнее."],
+l:"https://reports-express.wbwh.tech/report/118/podgotovleno_k_otgruzke_sgt_kontur_ip?office_ids=313603,50062129&is_pm=false",im:[["s16_1",""]]},
+{t:"2.2 Время прохождения этапов СГТ",tag:"Контур ИП",
+p:["Фактическое время прохождения этапов доставки СГТ: среднее и медианное по датам и складам. Помогает оценить, сократилось ли время доставки после изменений, и сравнить склады."],
+n:"Сумма среднего времени в ключевых показателях за сутки не должна превышать 3 часов!",
+l:"https://reports-express.wbwh.tech/report/186/vremya_prohozhdeniya_etapov_sgt_kontur_ip?office_ids=313603&is_mp=0&metric=1&date_from=2026-11-01&date_to=2026-11-29&stage=1&active_tab_idx=1",im:[["s18_1","Ключевые показатели"]]},
+{t:"2.3 Отменённые заказы СГТ",
+p:["Информация по отменённым заказам СГТ после этапов «Подготовлен к отгрузке» (PLS) и «В буфере ожидания» (HLS)."],
+l:"https://reports-express.wbwh.tech/report/203/otmenennye_zakazy_sgt?office_id=313603&is_pm=1",im:[["s20_1",""]]},
+{t:"2.4 Зависшие товары на процессах СГТ",
+p:["Отслеживание товаров и тар, которые находятся без движения более 12 часов и потенциально могут попасть под списание.","Задачи отчёта: контроль зависших товаров (улучшение сроков доставки) и их ранний мониторинг."],
+l:"https://reports-express.wbwh.tech/report/309/zavisshie_tovary_na_protsessah_sgt?office_ids=313603&is_pm=true&is_mp=false",im:[["s22_1",""]]}]},
+{g:"3. WMS",items:[
+{t:"3.1 Создание ТМЦ (пустых) передач",
+l:"https://wms.wbwh.tech/material-inventory/shipment-creations",
+st:[["Откройте инструмент по ссылке",[["s24_1",""]]],
+["Нажмите «Создать отгрузку»",[["s25_1",""]]],
+["Отсканируйте МХ буфера склада, куда отправляете",[["s25_2","Раскладка на ПК должна быть английская"]]],
+["Выставьте параметры и нажмите «Сохранить»",[["s26_2",""]],"s"],
+["Выберите «Термо 30*40 ШК» и нажмите «Сохранить» — выйдет передача",[["s26_3",""],["s26_1",""]],"s"]]},
+{t:"3.2 Настройка офиса доставки (Null, неверный маршрут)",
+l:"https://wms.wbwh.tech/shipment/sgt-delivery-settings",
+st:[["Откройте инструмент по ссылке",[["s27_1",""]],"s"],
+["Выберите склад, на котором добавляете/редактируете офис, и вставьте нужный офис. Офисы доставки берите из карточки позиции товара в «Статусе вещи»",[["s28_1",""]]],
+["Если «Изменения параметров доставки» нет — берём офис из графы «Офис доставки». Если есть — копируем офис из «Изменения параметров доставки», достаточно скопировать id офиса",[["s29_1",""]]],
+["Вставьте и выберите офис из выпадающего списка. Если офис есть и его нужно изменить — выделите его и нажмите «Редактировать» рядом с «Создать». Если офиса нет — «Создать»",[["s30_1",""],["s30_2",""]]],
+["При создании офиса выставьте нужные параметры и нажмите «Создать»",[["s31_1",""]],"s"]]}]}
+];
+const G=new Set(['s4_1','s6_1','s16_1','s20_1','s22_1','s31_1']);
+const SZ={"s27_1":[454,333],"s18_1":[1400,672],"s25_2":[1400,430],"s13_1":[1400,680],"s25_1":[722,240],"s16_1":[900,432],"s26_2":[726,317],"s3_1":[1400,675],"s26_1":[1050,1400],"s12_1":[1400,681],"s28_1":[748,294],"s10_1":[1400,676],"s31_1":[850,424],"s29_1":[1400,606],"s30_2":[1400,618],"s8_1":[1400,674],"s26_3":[632,553],"s4_1":[900,433],"s20_1":[900,430],"s6_1":[900,429],"s30_1":[768,250],"s24_1":[481,408],"s22_1":[900,430]};
+const IC=['📊','⚡','📦','🛠️'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fig=(a,sm)=>`<figure class="${sm?'s':''}"><img loading="lazy" ${SZ[a[0]]?`width="${SZ[a[0]][0]}" height="${SZ[a[0]][1]}"`:''} src="assets/${a[0]}.${G.has(a[0])?'gif':'jpg'}" alt="${a[1]||''}">${a[1]?`<figcaption>${a[1]}</figcaption>`:''}</figure>`;
+let id=0,html='',nh='';
+D.forEach((g,gi)=>{
+ let sec=`<section class="g" id="g${gi}"><h2><span class="num">${gi+1}</span>${g.g.replace(/^\d+\.\s*/,'')}</h2>`,nl='',last=null;
+ g.items.forEach(it=>{
+  const i=id++;
+  if(it.sub&&it.sub!==last){last=it.sub;sec+=`<h3 class="sub">${it.sub}</h3>`;nl+=`<div class="sb">${it.sub}</div>`}
+  const body=(it.p||[]).map(x=>`<p>${x}</p>`).join('')+(it.n?`<div class="note">⚠️ ${it.n}</div>`:'')
+   +(it.st?`<ol class="steps">${it.st.map(s=>`<li>${s[0]}${s[1].map(a=>fig(a,s[2])).join('')}</li>`).join('')}</ol>`:'')
+   +(it.im||[]).map(a=>fig(a)).join('');
+  const txt=(it.t+' '+(it.sub||'')+' '+(it.p||[]).join(' ')+(it.n||'')+(it.st||[]).map(s=>s[0]).join(' ')).toLowerCase().replace(/"/g,'');
+  sec+=`<article id="a${i}" data-x="${txt}"><h3>${it.t}</h3>${it.tag?`<span class="tag">${it.tag}</span>`:''}${body}${it.l?`<a class="lnk" href="${it.l}" target="_blank" rel="noopener">Открыть ↗</a>`:''}</article>`;
+  nl+=`<a href="#a${i}">${it.t}</a>`;
+ });
+ html+=sec+'</section>';
+ nh+=`<details id="d${gi}" ${gi==0?'open':''}><summary><span class="ni">${IC[gi]||'•'}</span>${g.g.replace(/^\d+\.\s*/,'')}</summary>${nl}</details>`;
+});
+$('#app').innerHTML=html+'<div id="empty" class="hide">Ничего не найдено</div>';$('#nav').innerHTML=nh;
+$('#chips').innerHTML=`<span>${D.length} раздела</span><span>${id} материалов</span><span>Поиск: нажмите /</span>`;
+$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let n=0;
+ $$('article').forEach(a=>{const m=!v||a.dataset.x.includes(v);a.classList.toggle('hide',!m);n+=m;$('#nav a[href="#'+a.id+'"]').classList.toggle('hide',!m)});
+ $$('section.g').forEach(s=>s.classList.toggle('hide',!s.querySelector('article:not(.hide)')));
+ $$('#nav details').forEach(d=>{const h=!d.querySelector('a:not(.hide)');d.classList.toggle('hide',h);if(v&&!h)d.open=true});
+ $('#empty').classList.toggle('hide',n>0)};
+const lb=$('#lb');
+document.addEventListener('click',e=>{
+ if(e.target.matches('figure img')){lb.firstChild.src=e.target.src;lb.classList.add('on')}else if(lb.contains(e.target))lb.classList.remove('on');
+ if(e.target.closest('#nav a')||e.target.id==='ov')document.body.classList.remove('open')});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){lb.classList.remove('on');document.body.classList.remove('open')}
+ if((e.key==='/'&&!/INPUT/.test(document.activeElement.tagName))||(e.key==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();$('#q').focus()}});
+$('#mb').onclick=()=>document.body.classList.toggle('open');
+const R=document.documentElement;try{const t=localStorage.getItem('t');if(t)R.dataset.t=t}catch(e){}
+$('#th').onclick=()=>{const d=R.dataset.t==='light'?'dark':'light';R.dataset.t=d;try{localStorage.setItem('t',d)}catch(e){}};
+addEventListener('scroll',()=>{const h=document.documentElement;$('#pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';$('#top').classList.toggle('on',h.scrollTop>600);spy()},{passive:true});
+$('#top').onclick=()=>scrollTo({top:0});
+const setOn=l=>{if(!l)return;$$('#nav a.on').forEach(a=>a.classList.remove('on'));l.classList.add('on');
+ const d=l.closest('details');$$('#nav details').forEach(x=>x.classList.toggle('cur',x===d));d.open=true;l.scrollIntoView({block:'nearest'})};
+let lock=0;const spy=()=>{if(lock>Date.now()||$('#q').value)return;const h=document.documentElement,A=$$('article:not(.hide)');if(!A.length)return;
+ let c=A[0];for(const a of A){if(a.getBoundingClientRect().top<=150)c=a}
+ if(h.scrollTop+h.clientHeight>=h.scrollHeight-4)c=A[A.length-1];
+ setOn($('#nav a[href="#'+c.id+'"]'))};
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{setOn(a);lock=Date.now()+900}));spy();
+
+</script>
+</body>
+</html>
